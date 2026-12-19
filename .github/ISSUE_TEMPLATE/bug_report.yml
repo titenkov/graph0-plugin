@@ -1,0 +1,23 @@
+name: Something is broken
+description: Install fails, sign-in fails or a tool returns an error
+labels: [bug]
+body:
+  - type: input
+    id: client
+    attributes:
+      label: Client and version
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What you did
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened
+      description: The error message or a screenshot helps.
+    validations:
+      required: true

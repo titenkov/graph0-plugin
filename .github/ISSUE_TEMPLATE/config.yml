@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Help with your account
+    url: https://graph0.com/support
+    about: Questions about your account, billing or data go to support@graph0.com.
+  - name: Security issue
+    url: https://github.com/titenkov/graph0-plugin/blob/main/SECURITY.md
+    about: Please report security issues privately.
