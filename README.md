@@ -132,8 +132,9 @@ plugins/graph0/
   hooks/hooks.json                    brief and memories in Claude Code
   codex/hooks.json                    brief and memories in Codex
   skills/shared-context/SKILL.md      when to recall, remember and tidy
-claude/graph0/                        the plugin for Claude's directory, without hooks
-claude/build.sh                       builds its skill from the one above
+claude/graph0/                        the plugin for Claude's directory, without hooks and
+                                      with a skill that asks before it saves a conversation
+claude/build.sh                       copies its icon, license and version
 openai/                               the package for OpenAI's plugin directory, without hooks
 ```
 

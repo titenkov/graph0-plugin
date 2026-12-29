@@ -1,9 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.5.1 (2026-12-29)
 
 - `claude/graph0` is the plugin for Claude's directory. It has no hooks, which that directory takes only
-  from Verified organizations. The plugin you install from GitHub keeps them.
+  from Verified organizations. It saves a conversation only when you ask for it or agree, and it tidies pages
+  only with you. The plugin you install from GitHub works as before.
+- The package for OpenAI's directory has the same skill.
 
 ## 0.5.0 (2026-12-29)
 
