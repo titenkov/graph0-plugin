@@ -28,6 +28,8 @@ Before you open a pull request:
 
 ```
 claude plugin validate .
+claude/build.sh
+claude plugin validate claude/graph0
 ```
 
 CI runs the same check on every pull request.
@@ -35,5 +37,5 @@ CI runs the same check on every pull request.
 ## Releases
 
 Bump `version` in `plugins/graph0/.claude-plugin/plugin.json`, `plugins/graph0/.codex-plugin/plugin.json` and
-`openai/plugin.json`, add a line to `CHANGELOG.md` and tag the
+`openai/plugin.json`, run `claude/build.sh`, add a line to `CHANGELOG.md` and tag the
 commit `vX.Y.Z`.

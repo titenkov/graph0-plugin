@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- `claude/graph0` is the plugin for Claude's directory. It has no hooks, which that directory takes only
+  from Verified organizations. The plugin you install from GitHub keeps them.
+
 ## 0.5.0 (2026-12-29)
 
 - Agents save all real work, not only what is about you: a design you talk through, a bug, research.

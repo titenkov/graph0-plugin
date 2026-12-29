@@ -14,8 +14,8 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Graph0",
-    "shortDescription": "One memory for all your agents",
-    "longDescription": "Graph0 keeps the rules, decisions and project notes you share with your AI agents. Tell one agent and the others know too.\n\nYour agent recalls what applies before it answers and saves what you decide, as pages you can read. Every save says which agent made it and can be undone. You choose which spaces an agent may use and whether it may save.",
+    "shortDescription": "Knowledge graph for AI agents",
+    "longDescription": "I use several AI agents and got tired of explaining the same things to each of them. So I built Graph0.\n\nTell one agent how you like your code written, or what you decided about load balancing, and it saves that to Graph0. Your other agents can read it from there. Next time you start with the work, not with the background.\n\nTeams can use it too. Put your coding policy, roadmap or product docs in a shared space, and everyone's agents work from the same version.\n\nEverything is saved as normal pages. You can read them, edit them and undo any change. You also choose what each agent can see and whether it can save.",
     "developerName": "Graph0",
     "category": "Productivity",
     "capabilities": [
