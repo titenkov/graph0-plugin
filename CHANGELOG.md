@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0 (2026-12-29)
+
+- Agents save all real work, not only what is about you: a design you talk through, a bug, research.
+  Each memory carries its project (repository, folder or Claude project) and topics as tags.
+- Pages follow one template. Agents suggest pages they think are worth having, complete, and you approve
+  them in Graph0.
+
 ## 0.4.2 (2026-12-29)
 
 - An agent can sign you up to Graph0 and connect itself. In Claude Code it passes the key it collected

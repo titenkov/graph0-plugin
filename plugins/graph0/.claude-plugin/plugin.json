@@ -1,6 +1,6 @@
 {
   "name": "graph0",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "description": "Tell one agent and they all know. Brings the rules, topics and records that apply to your work, and remembers new ones.",
   "author": { "name": "Graph0", "email": "support@graph0.com", "url": "https://graph0.com" },
   "homepage": "https://graph0.com",
