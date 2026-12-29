@@ -35,6 +35,18 @@ another agent:
 | What is true now about a person, a team, a system or a project | topic |
 | What was decided or learned, and why | record |
 
+Every page follows one template, and saving a new page that doesn't is refused:
+
+1. What holds, as short facts: `## Rules`, `## Now` for a topic, `## Decided` or `## Learned` for a record.
+2. Only where there is something to say: `## Why`, `## Next steps`, and `## Related` with links to other
+   pages, each with its reason. A page may add sections of its own.
+3. Its header: title, summary, place, sources and up to five `topics` as tags. Use one from
+   `topics_in_use` when it fits.
+
+Save directly what the user said, decided or agreed to. When you conclude yourself that a page is worth
+having or changing, from the work, a memory or a document, send it complete with `suggest: true`. The
+user approves or declines it in Graph0. Never suggest a page again that they declined.
+
 Say in `place` where the page applies: a project (with its repository), an area of life or a team. Leave
 it out only when it holds everywhere, because a rule without a place reaches every agent in every
 conversation. A record is never rewritten: save a new one that links to it and mark the old one outdated.
@@ -57,15 +69,19 @@ in Graph0.
 
 ## Sync the conversation
 
-In an individual account every conversation has one memory, saved with `save_memory`: what was decided,
-learned, how the user wants it, what is still open and which pages it is about. It says what happened;
-pages say what holds. So a new rule or a changed fact goes to its page with `remember` as well.
+In an individual account every conversation has one memory, saved with `save_memory` without being asked:
+what was done, decided and learned, how the user wants it, what is still open and which pages it is about.
+It covers all real work, not only what is about the user: code, a design you talk through, a bug you trace, research, a plan, a
+text. It says what happened; pages say what holds. So a new rule or a changed fact goes to its page with
+`remember` first.
 
+- Name the project in `place`: its Git repository, its folder, or the Claude or ChatGPT project the chat
+  is in. Add `topics`.
 - Save it as soon as there is something another agent would need, and again when the conversation went
   on. Nothing tells you when it ends. Use the same `session` each time: it replaces what you saved before,
   so cover the whole conversation.
-- When a Graph0 hook asks you to sync, do it and end with one short line. If nothing would matter to
-  another agent, save nothing.
+- When a Graph0 hook asks you to save, do it and end with one short line. Save nothing
+  only when there was no real work.
 - `recall` and the brief show `earlier_sessions` and the last sessions: pick up what is still open there.
 
 ## Which space
