@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 (2026-12-29)
+
+- Each session becomes a memory in your individual account: what was decided, learned and left open.
+  A hook asks the agent for it while the session runs, and the next session starts from it. Codex asks
+  you to trust the changed hooks again.
+
 ## 0.3.0 (2026-12-29)
 
 - A brief opens each session: the rules that apply in the folder you work in and where its project

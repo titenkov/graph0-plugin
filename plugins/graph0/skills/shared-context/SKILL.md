@@ -55,6 +55,19 @@ How to save:
 Tell the user in a few words what you saved, for example "Saved to Style in clothes". They can undo it
 in Graph0.
 
+## Sync the conversation
+
+In an individual account every conversation has one memory, saved with `save_memory`: what was decided,
+learned, how the user wants it, what is still open and which pages it is about. It says what happened;
+pages say what holds. So a new rule or a changed fact goes to its page with `remember` as well.
+
+- Save it as soon as there is something another agent would need, and again when the conversation went
+  on. Nothing tells you when it ends. Use the same `session` each time: it replaces what you saved before,
+  so cover the whole conversation.
+- When a Graph0 hook asks you to sync, do it and end with one short line. If nothing would matter to
+  another agent, save nothing.
+- `recall` and the brief show `earlier_sessions` and the last sessions: pick up what is still open there.
+
 ## Which space
 
 `recall` lists the spaces with `can_write` and `shared_with_others`. Personal things belong in a space

@@ -35,6 +35,23 @@
           }
         ]
       }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:graph0:graph0",
+            "tool": "sync_session",
+            "input": {
+              "session_id": "${session_id}",
+              "stop_hook_active": "${stop_hook_active}"
+            },
+            "timeout": 10,
+            "statusMessage": "Checking what to sync to Graph0"
+          }
+        ]
+      }
     ]
   }
 }
