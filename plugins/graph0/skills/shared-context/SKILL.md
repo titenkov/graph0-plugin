@@ -1,12 +1,17 @@
 ---
 name: shared-context
-description: What the user already told their other AI agents, kept in Graph0. Use before answering or starting anything that is better with knowing the user or their team, such as recommendations, shopping, gifts, travel, food, writing, plans, code and work projects. Use it also when the user tells you something about themselves in passing (a like, a dislike, a size, a budget, a habit, a rule), decides something, finishes an investigation, says remember or says "Set up Graph0" or "Tidy my Graph0".
+description: What the user already told their other AI agents, kept in Graph0. Use before answering or starting anything that is better with knowing the user or their team, such as recommendations, shopping, gifts, travel, food, writing, plans, code and work projects. Use it also when the user tells you something about themselves in passing (a like, a dislike, a size, a budget, a habit, a rule), decides something, finishes an investigation, says remember or says "Set up Graph0", "Sync my Graph0" or "Tidy my Graph0".
 ---
 
 # Shared context
 
 The user's agents share one memory in Graph0: pages about one topic each. What you save, every other
 agent knows. What others saved, the user shouldn't have to tell you again.
+
+## The brief
+
+A Graph0 brief at the start of a conversation holds the rules that apply here and where the project
+stands. Follow it. If there is none and you work in a project's folder, call `brief` with the folder.
 
 ## Recall before you ask
 
@@ -26,12 +31,13 @@ another agent:
 
 | What you learned | Page type |
 |---|---|
-| Who or what something is | profile |
-| How the user or team wants things done | guideline |
-| How something works or where it's going | overview |
-| Where a piece of work stands and what comes next | project |
-| What an investigation or comparison found | finding |
-| What was chosen and why | decision |
+| How the user or team wants things done | rule |
+| What is true now about a person, a team, a system or a project | topic |
+| What was decided or learned, and why | record |
+
+Say in `place` where the page applies: a project (with its repository), an area of life or a team. Leave
+it out only when it holds everywhere, because a rule without a place reaches every agent in every
+conversation. A record is never rewritten: save a new one that links to it and mark the old one outdated.
 
 Don't save what only matters now, what is in the code or a document already, guesses the user hasn't
 confirmed or any password, key or card number. Skip sensitive personal matters, such as health or
@@ -55,7 +61,7 @@ in Graph0.
 only the user sees and work in the space for that work. Never put something personal in a space shared
 with others. Ask when you aren't sure.
 
-In a shared space, changes to guidelines, overviews and decisions wait for a person. When `remember`
+In a shared space, rules, topics without a place and outdating a record wait for a person. When `remember`
 answers `waiting_for_approval`, tell the user that it isn't saved yet and who approves it.
 
 ## When the user says "Tidy my Graph0"
@@ -63,6 +69,13 @@ answers `waiting_for_approval`, tell the user that it isn't saved yet and who ap
 Call `check_health` for each space you may write to. It lists what needs a look and returns Graph0's
 guide to tidying. Follow the guide exactly: fix what it lets you fix alone, ask about the rest in one
 message and never lose a fact.
+
+## When the user says "Sync my Graph0"
+
+1. Read what you saved yourself about the user and this project, such as your memory folder.
+2. Call `recall` with it and leave out what Graph0 has already. Ask where the two disagree.
+3. Show the pages you would save or change. Save them once the user agrees, only in spaces that
+   aren't shared with others.
 
 ## When the user says "Set up Graph0"
 

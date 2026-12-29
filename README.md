@@ -24,8 +24,8 @@ Graph0 keeps what your agents learn about you, your work and your team as short 
 topic each. Every agent you connect reads them before it asks you again and updates them when something
 changes. You can read, edit and undo every page in [Graph0](https://app.graph0.com).
 
-This repository holds the plugin for Claude Code and Codex: the Graph0 MCP server plus a skill that
-tells the agent when to recall, when to remember and how to tidy up. Other clients connect to the same
+This repository holds the plugin for Claude Code and Codex: the Graph0 MCP server, hooks that open each
+session with a brief and a skill that tells the agent when to recall, when to remember and how to tidy up. Other clients connect to the same
 server directly.
 
 ## Install
@@ -53,6 +53,8 @@ codex plugin marketplace add titenkov/graph0-plugin
 codex plugin add graph0@graph0
 ```
 
+Codex asks you to review the plugin's hooks before they run: type `/hooks` and trust them.
+
 ### Other clients
 
 Everything else connects to the server without the plugin:
@@ -74,7 +76,8 @@ https://app.graph0.com/api/mcp
 Say **"Set up Graph0"**. The agent lists what it already knows about you that other agents should know
 too, shows you the pages it would save and saves the ones you keep.
 
-From then on it works by itself: it recalls before it asks you for background and saves what would spare
+From then on it works by itself: each session starts with the rules that apply and where your project
+stands. The agent recalls before it asks you for background and saves what would spare
 you repeating yourself. Say **"Tidy my Graph0"** now and then: it fixes broken links and other safe things
 on its own and asks you before it merges pages or marks one outdated.
 
@@ -82,6 +85,7 @@ on its own and asks you before it merges pages or marks one outdated.
 
 | Tool | What it does |
 |---|---|
+| `brief` | The rules that apply in a folder, where its project stands and a list of the rest |
 | `recall` | What your spaces know about a task, as pages with the date they last changed |
 | `read_page` | One page in full |
 | `remember` | Saves what the agent learned to a page. Only with write access |
@@ -93,19 +97,18 @@ on its own and asks you before it merges pages or marks one outdated.
 
 ## Pages
 
-Each page has one of six types, so agents know what they are reading:
+Each page has one of three types, so agents know what they are reading:
 
 | Type | Holds |
 |---|---|
-| profile | Who or what something is |
-| guideline | How you or your team want things done |
-| overview | How something works or where it's going |
-| project | Where a piece of work stands and what comes next |
-| finding | What an investigation or comparison found |
-| decision | What was chosen and why |
+| rule | How you or your team want things done |
+| topic | What is true now about a person, a team, a system or a project |
+| record | What was decided or learned and why |
+
+A page applies everywhere or to one place: a project, an area of your life or a team.
 
 Every change keeps the old version, who made it and why. In spaces shared with a team, changes to
-guidelines, overviews and decisions wait for a person to approve them.
+rules, to topics without a place and to existing records wait for a person to approve them.
 
 ## What's in this repository
 
@@ -113,16 +116,20 @@ guidelines, overviews and decisions wait for a person to approve them.
 .claude-plugin/marketplace.json       the marketplace Claude Code and Codex install from
 plugins/graph0/
   .claude-plugin/plugin.json          plugin name, version and links
+  .codex-plugin/plugin.json           the same for Codex, with its own hooks
   .mcp.json                           the Graph0 MCP server
+  hooks/hooks.json                    fetches the brief in Claude Code
+  codex/hooks.json                    fetches the brief in Codex
   skills/shared-context/SKILL.md      when to recall, remember and tidy
 ```
 
-The plugin has no hooks and runs no code on your machine. Graph0 itself, the server and the app, is
+The plugin runs no code on your machine: its hooks only call Graph0's own MCP tools. Graph0 itself, the server and the app, is
 a hosted service.
 
 ## Privacy
 
-The plugin sends nothing until you sign in. After that, your agent reads and writes only the spaces you
+The plugin sends nothing until you sign in. After that, the hooks send the folder you work in and the
+session's id with each message, never the message itself, and your agent reads and writes only the spaces you
 chose, and you can revoke it in [Settings](https://app.graph0.com/settings) at any time. Graph0 stores
 your data in the EU and doesn't use it to train AI models. Details are in the
 [privacy policy](https://graph0.com/privacy).

@@ -1,0 +1,40 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "graph0",
+            "tool": "brief",
+            "input": {
+              "folder": "${cwd}",
+              "session_id": "${session_id}",
+              "hook_event": "UserPromptSubmit"
+            },
+            "timeout": 10,
+            "statusMessage": "Getting your Graph0 brief"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "clear|compact",
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "graph0",
+            "tool": "brief",
+            "input": {
+              "folder": "${cwd}",
+              "hook_event": "SessionStart"
+            },
+            "timeout": 10,
+            "statusMessage": "Getting your Graph0 brief"
+          }
+        ]
+      }
+    ]
+  }
+}
