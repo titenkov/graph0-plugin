@@ -124,6 +124,7 @@ plugins/graph0/
   hooks/hooks.json                    brief and memories in Claude Code
   codex/hooks.json                    brief and memories in Codex
   skills/shared-context/SKILL.md      when to recall, remember and tidy
+openai/                               the package for OpenAI's plugin directory, without hooks
 ```
 
 The plugin runs no code on your machine: its hooks only call Graph0's own MCP tools. Graph0 itself, the server and the app, is

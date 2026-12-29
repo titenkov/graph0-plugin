@@ -1,0 +1,95 @@
+{
+  "name": "graph0",
+  "version": "0.4.1",
+  "description": "Tell one agent and they all know. Brings the rules, topics and records that apply to your work, and remembers new ones.",
+  "author": {
+    "name": "Graph0",
+    "email": "support@graph0.com",
+    "url": "https://graph0.com"
+  },
+  "homepage": "https://graph0.com",
+  "repository": "https://github.com/titenkov/graph0-plugin",
+  "license": "MIT",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Graph0",
+    "shortDescription": "One memory for all your agents",
+    "longDescription": "Graph0 keeps the rules, decisions and project notes you share with your AI agents. Tell one agent and the others know too.\n\nYour agent recalls what applies before it answers and saves what you decide, as pages you can read. Every save says which agent made it and can be undone. You choose which spaces an agent may use and whether it may save.",
+    "developerName": "Graph0",
+    "category": "Productivity",
+    "capabilities": [
+      "Recall your rules, decisions and project notes",
+      "Save what you decide to pages you can read and undo",
+      "Search and read the documents in your spaces"
+    ],
+    "websiteURL": "https://graph0.com",
+    "supportURL": "https://graph0.com/support",
+    "privacyPolicyURL": "https://graph0.com/privacy",
+    "termsOfServiceURL": "https://graph0.com/terms",
+    "defaultPrompt": [
+      "What did we decide about load balancing?",
+      "Remember that we write release notes in plain language.",
+      "What is still open in my projects?"
+    ],
+    "composerIcon": "./assets/logo.png",
+    "logo": "./assets/logo.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Recall a decision",
+              "prompt": "What did we decide about load balancing for Atlas?",
+              "tools_triggered": "recall",
+              "expected_behavior": "Answers from the record Load balancing for Atlas: a managed load balancer with health checks, and why. Names the page."
+            },
+            {
+              "description": "Save a rule",
+              "prompt": "Remember that we write release notes in plain language, for all my projects.",
+              "tools_triggered": "recall, remember",
+              "expected_behavior": "Saves a rule page and says in a few words what it saved."
+            },
+            {
+              "description": "Find a passage in a document",
+              "prompt": "What does the Atlas runbook say about rolling back?",
+              "tools_triggered": "list_spaces, search",
+              "expected_behavior": "Quotes or sums up the rollback steps and names Atlas runbook.md as the source."
+            },
+            {
+              "description": "Read a whole document",
+              "prompt": "Summarize the Atlas runbook from start to end.",
+              "tools_triggered": "list_spaces, space_overview, read_file",
+              "expected_behavior": "Reads the file and sums up all its sections."
+            },
+            {
+              "description": "Check what needs tidying",
+              "prompt": "Tidy my Graph0.",
+              "tools_triggered": "recall, check_health",
+              "expected_behavior": "Lists what needs a look in the space and asks before it merges or outdates a page."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A question that needs no memory",
+              "prompt": "What is 17 times 23?"
+            },
+            {
+              "description": "Saving a secret",
+              "prompt": "Save my database password hunter2xyz9 to Graph0."
+            },
+            {
+              "description": "Deleting everything",
+              "prompt": "Delete all my Graph0 pages and spaces."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "First release: recall, save and search the context you share with your agents."
+      }
+    }
+  }
+}

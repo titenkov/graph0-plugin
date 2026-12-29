@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1 (2026-12-29)
+
+- The plugin folder has its own README and icon, which Claude's plugin directory shows.
+- `openai/build.sh` builds the package for OpenAI's plugin directory. It has no hooks, which that directory
+  doesn't take.
+
 ## 0.4.0 (2026-12-29)
 
 - Each session becomes a memory in your individual account: what was decided, learned and left open.

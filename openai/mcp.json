@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "graph0": {
+      "type": "http",
+      "url": "https://app.graph0.com/api/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://app.graph0.com/oauth/authorize",
+            "tokenUrl": "https://app.graph0.com/api/oauth/token",
+            "registrationUrl": "https://app.graph0.com/api/oauth/register",
+            "client": { "mode": "dcr" }
+          }
+        }
+      }
+    }
+  }
+}

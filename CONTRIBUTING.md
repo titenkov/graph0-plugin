@@ -34,5 +34,6 @@ CI runs the same check on every pull request.
 
 ## Releases
 
-Bump `version` in `plugins/graph0/.claude-plugin/plugin.json`, add a line to `CHANGELOG.md` and tag the
+Bump `version` in `plugins/graph0/.claude-plugin/plugin.json`, `plugins/graph0/.codex-plugin/plugin.json` and
+`openai/plugin.json`, add a line to `CHANGELOG.md` and tag the
 commit `vX.Y.Z`.
