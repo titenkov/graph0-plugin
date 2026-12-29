@@ -30,6 +30,13 @@ server directly.
 
 ## Install
 
+Ask your agent to do it, whether or not you have an account:
+
+> Set up Graph0 for me and sign me up if I have no account. Follow https://graph0.com/agent-setup.md
+
+It asks for your email and gives you a link and a code. You sign in, enter the code and it does the rest.
+Or do it yourself:
+
 ### Claude Code
 
 ```
@@ -118,9 +125,10 @@ rules, to topics without a place and to existing records wait for a person to ap
 ```
 .claude-plugin/marketplace.json       the marketplace Claude Code and Codex install from
 plugins/graph0/
-  .claude-plugin/plugin.json          plugin name, version and links
+  .claude-plugin/plugin.json          plugin name, version, links and the optional key
   .codex-plugin/plugin.json           the same for Codex, with its own hooks
-  .mcp.json                           the Graph0 MCP server
+  .mcp.json                           the Graph0 MCP server for Claude Code
+  codex/mcp.json                      the same for Codex
   hooks/hooks.json                    brief and memories in Claude Code
   codex/hooks.json                    brief and memories in Codex
   skills/shared-context/SKILL.md      when to recall, remember and tidy

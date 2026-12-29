@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.2 (2026-12-29)
+
+- An agent can sign you up to Graph0 and connect itself. In Claude Code it passes the key it collected
+  with `--config key=…`. Without a key you sign in with your browser.
+- Claude Code asks you to sign in once more after this update, because the server settings changed: type
+  `/mcp`, choose graph0 and pick Authenticate.
+
 ## 0.4.1 (2026-12-29)
 
 - The plugin folder has its own README and icon, which Claude's plugin directory shows.

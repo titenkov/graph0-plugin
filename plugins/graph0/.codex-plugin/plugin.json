@@ -1,12 +1,12 @@
 {
   "name": "graph0",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Tell one agent and they all know. Brings the rules, topics and records that apply to your work, and remembers new ones.",
   "author": { "name": "Graph0", "email": "support@graph0.com", "url": "https://graph0.com" },
   "homepage": "https://graph0.com",
   "repository": "https://github.com/titenkov/graph0-plugin",
   "license": "MIT",
   "skills": "./skills/",
-  "mcpServers": "./.mcp.json",
+  "mcpServers": "./codex/mcp.json",
   "hooks": "./codex/hooks.json"
 }

@@ -24,6 +24,9 @@ In Claude Code:
 Then type `/mcp`, choose graph0 and pick Authenticate. New users create an account in the same step. Say "Set
 up Graph0" and the agent shows you what it would save first.
 
+Or ask Claude to do it: "Set up Graph0 for me. Follow https://graph0.com/agent-setup.md". It gives you a link
+and a code to confirm and installs the plugin with a key of its own.
+
 Try it with:
 
 - "Remember that we use Conventional Commits in this repository."
@@ -33,7 +36,11 @@ Try it with:
 ## What it runs and sends
 
 The plugin contains a skill, the address of the Graph0 server (`https://app.graph0.com/api/mcp`) and, for
-Claude Code and Codex, hooks. It runs no code on your machine and sends nothing until you sign in.
+Claude Code and Codex, hooks. It runs no code on your machine and sends nothing until you
+sign in or an agent installs it with a key.
+
+The optional setting `key` holds that key. Claude Code keeps it with its other credentials and the plugin sends
+it only to the Graph0 server, as the `X-Graph0-Key` header. You can revoke it in Graph0 under Account settings.
 
 | When | What is sent to Graph0 |
 |---|---|
