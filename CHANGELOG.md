@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 (2026-12-29)
+
+- A brief opens each session: the rules that apply in the folder you work in and where its project
+  stands. Hooks for Claude Code and Codex fetch it from Graph0. Codex asks you to trust them once.
+- Pages are now rules, topics or records. A page can apply to one project, area or team.
+- "Sync my Graph0": the agent brings what it saved about you itself, after you agree.
+
 ## 0.2.0 (2026-12-19)
 
 - "Tidy my Graph0": the agent calls `check_health` and follows Graph0's guide to fix what is safe and

@@ -6,7 +6,7 @@
     {
       "name": "graph0",
       "source": "./plugins/graph0",
-      "description": "Tell one agent and they all know. Recalls your preferences, guidelines, projects and decisions, and remembers new ones.",
+      "description": "Tell one agent and they all know. Brings the rules, topics and records that apply to your work, and remembers new ones.",
       "category": "productivity"
     }
   ]
