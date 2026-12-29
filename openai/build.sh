@@ -7,7 +7,7 @@ dir=$(mktemp -d)
 mkdir "$dir/.codex-plugin"
 cp openai/plugin.json "$dir/.codex-plugin/plugin.json"
 cp openai/mcp.json "$dir/.mcp.json"
-cp -R openai/assets plugins/graph0/skills LICENSE "$dir/"
+cp -R openai/assets claude/graph0/skills LICENSE "$dir/"
 rm -f "$out"
 (cd "$dir" && zip -qr "$out" .)
 rm -r "$dir"

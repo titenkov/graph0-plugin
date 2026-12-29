@@ -14,11 +14,10 @@ each agent can see and whether it can save.
 
 ## What it does
 
-- **Reads what applies.** Before Claude answers, it looks up your rules and where your project stands.
-- **Saves what matters.** When you state a rule, decide something or finish an investigation, Claude saves it
-  as a page. In an individual account it also saves a detailed summary of every conversation with real work in
-  it, without asking each time: what you talked through, what was decided and learned, what is still open and
-  the project it belongs to. You can read and delete each one under Memories.
+- **Reads what applies.** When a task depends on your rules, projects or earlier decisions, Claude looks them up.
+- **Saves what matters.** When you ask Claude to remember something, or state a rule or a decision, it saves
+  a page and tells you. In an individual account it can also save a summary of the conversation, when you ask
+  for it or say yes to its offer. You can read and delete each one under Memories.
 - **Keeps you in charge.** Every save shows up in Graph0 under Activity, says which agent made it and can be
   undone. You choose which spaces Claude may use and whether it may save.
 

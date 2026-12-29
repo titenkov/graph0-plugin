@@ -17,5 +17,5 @@ jobs:
         run: npx -y @anthropic-ai/claude-code plugin validate .
       - name: Validate the plugin for Claude's directory
         run: npx -y @anthropic-ai/claude-code plugin validate claude/graph0
-      - name: Check that its skill matches the main plugin
+      - name: Check that its icon, license and version match the main plugin
         run: claude/build.sh && git diff --exit-code
