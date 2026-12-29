@@ -97,7 +97,7 @@ on its own and asks you before it merges pages or marks one outdated.
 | `recall` | What your spaces know about a task, as pages with the date they last changed |
 | `read_page` | One page in full |
 | `remember` | Saves what the agent learned to a page. Only with write access |
-| `save_memory` | Saves what a session decided, learned and left open. Individual accounts, only with write access |
+| `save_memory` | Saves a detailed summary of a conversation: what was talked through, decided, learned and left open. Individual accounts, only with write access |
 | `sync_session` | Tells the hooks when a session has something new to save |
 | `check_health` | What needs tidying, with the guide to tidy it with you |
 | `list_spaces` | The spaces the agent may open |
@@ -143,7 +143,8 @@ a hosted service.
 ## Privacy
 
 The plugin sends nothing until you sign in. After that, the hooks send the folder you work in and the
-session's id with each message, never the message itself, and your agent reads and writes only the spaces you
+session's id with each message, never the message itself. In an individual account your agent also saves a
+detailed summary of every conversation with real work in it. Your agent reads and writes only the spaces you
 chose, and you can revoke it in [Settings](https://app.graph0.com/settings) at any time. Graph0 stores
 your data in the EU and doesn't use it to train AI models. Details are in the
 [privacy policy](https://graph0.com/privacy).

@@ -8,8 +8,9 @@ AI agents, so the next agent starts from them instead of asking you again.
 - **Brings what applies.** At the start of a session your agent gets the rules for the folder you work in
   and where that project stands.
 - **Saves what matters.** When you state a rule, decide something or finish an investigation, your agent
-  saves it as a page. In an individual account it also saves a short summary of the session: what was
-  decided, what was learned and what is still open.
+  saves it as a page. In an individual account it also saves a detailed summary of every conversation with
+  real work in it, without asking each time: what you talked through, what was decided and learned, what is
+  still open and the project it belongs to.
 - **Keeps you in charge.** Every save shows up in Graph0 under Activity, says which agent made it and can be
   undone. You choose which spaces an agent may use and whether it may save.
 
