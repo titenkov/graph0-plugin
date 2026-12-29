@@ -25,7 +25,7 @@ topic each. Every agent you connect reads them before it asks you again and upda
 changes. You can read, edit and undo every page in [Graph0](https://app.graph0.com).
 
 This repository holds the plugin for Claude Code and Codex: the Graph0 MCP server, hooks that open each
-session with a brief and a skill that tells the agent when to recall, when to remember and how to tidy up. Other clients connect to the same
+session with a brief and save what came out of it, and a skill that tells the agent when to recall, when to remember and how to tidy up. Other clients connect to the same
 server directly.
 
 ## Install
@@ -78,7 +78,8 @@ too, shows you the pages it would save and saves the ones you keep.
 
 From then on it works by itself: each session starts with the rules that apply and where your project
 stands. The agent recalls before it asks you for background and saves what would spare
-you repeating yourself. Say **"Tidy my Graph0"** now and then: it fixes broken links and other safe things
+you repeating yourself. In an individual account it also keeps one memory per session, which you find under
+Memories. Say **"Tidy my Graph0"** now and then: it fixes broken links and other safe things
 on its own and asks you before it merges pages or marks one outdated.
 
 ## Tools
@@ -89,6 +90,8 @@ on its own and asks you before it merges pages or marks one outdated.
 | `recall` | What your spaces know about a task, as pages with the date they last changed |
 | `read_page` | One page in full |
 | `remember` | Saves what the agent learned to a page. Only with write access |
+| `save_memory` | Saves what a session decided, learned and left open. Individual accounts, only with write access |
+| `sync_session` | Tells the hooks when a session has something new to save |
 | `check_health` | What needs tidying, with the guide to tidy it with you |
 | `list_spaces` | The spaces the agent may open |
 | `space_overview` | A space's instructions, pages and documents |
@@ -118,8 +121,8 @@ plugins/graph0/
   .claude-plugin/plugin.json          plugin name, version and links
   .codex-plugin/plugin.json           the same for Codex, with its own hooks
   .mcp.json                           the Graph0 MCP server
-  hooks/hooks.json                    fetches the brief in Claude Code
-  codex/hooks.json                    fetches the brief in Codex
+  hooks/hooks.json                    brief and memories in Claude Code
+  codex/hooks.json                    brief and memories in Codex
   skills/shared-context/SKILL.md      when to recall, remember and tidy
 ```
 
