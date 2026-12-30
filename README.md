@@ -72,7 +72,7 @@ https://app.graph0.com/api/mcp
 
 | Client | Where |
 |---|---|
-| Claude (web and desktop) | Settings → Connectors → Add custom connector |
+| Claude (web, desktop and mobile) | Search for Graph0 in [Claude's connectors](https://claude.ai/customize/connectors) |
 | ChatGPT | Settings → Connectors → Create (developer mode) |
 | Cursor | `~/.cursor/mcp.json`: `{ "mcpServers": { "graph0": { "url": "https://app.graph0.com/api/mcp" } } }` |
 | VS Code | `.vscode/mcp.json`: `{ "servers": { "graph0": { "type": "http", "url": "https://app.graph0.com/api/mcp" } } }` |
