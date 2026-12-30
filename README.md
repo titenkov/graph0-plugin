@@ -34,24 +34,23 @@ Ask your agent to do it, whether or not you have an account:
 
 > Set up Graph0 for me and sign me up if I have no account. Follow https://graph0.com/agent-setup.md
 
-It asks for your email and gives you a link and a code. You sign in, enter the code and it does the rest.
+It does the setup and tells you when to sign in.
 Or do it yourself:
 
 ### Claude Code
 
-```
-/plugin install graph0 --marketplace titenkov/graph0-plugin
-```
-
-On Claude Code before 2.1.275, add the marketplace first:
+Graph0 is in Claude's plugin directory:
 
 ```
-/plugin marketplace add titenkov/graph0-plugin
-/plugin install graph0@graph0
+/plugin install graph0@anthropic-plugin-directory
 ```
 
 Then type `/mcp`, choose **graph0** and pick **Authenticate**. Graph0 opens in your browser: sign in with
 your email, choose the spaces the agent may use and whether it may save.
+
+This version has no hooks: it saves a conversation when you ask. To have Claude save by itself, add the prompt
+from **Connect** in [Graph0](https://app.graph0.com) to `~/.claude/CLAUDE.md`. If you installed the plugin from
+this repository before, keep it: it has hooks and works as it did. Don't install both.
 
 ### Codex
 
@@ -83,9 +82,9 @@ https://app.graph0.com/api/mcp
 Say **"Set up Graph0"**. The agent lists what it already knows about you that other agents should know
 too, shows you the pages it would save and saves the ones you keep.
 
-From then on it works by itself: each session starts with the rules that apply and where your project
-stands. The agent recalls before it asks you for background and saves what would spare
-you repeating yourself. In an individual account it also keeps one memory per session, which you find under
+With the hooks or the prompt from Connect it then works by itself: the agent looks up the rules that apply and
+where your project stands before it asks you for background, and saves what would spare you repeating
+yourself. In an individual account it also keeps one memory per session, which you find under
 Memories. Say **"Tidy my Graph0"** now and then: it fixes broken links and other safe things
 on its own and asks you before it merges pages or marks one outdated.
 
@@ -97,7 +96,7 @@ on its own and asks you before it merges pages or marks one outdated.
 | `recall` | What your spaces know about a task, as pages with the date they last changed |
 | `read_page` | One page in full |
 | `remember` | Saves what the agent learned to a page. Only with write access |
-| `save_memory` | Saves a detailed summary of a conversation: what was talked through, decided, learned and left open. Individual accounts, only with write access |
+| `save_memory` | Saves notes on the work of a session: what was done, decided, learned and left open. Individual accounts, only with write access |
 | `sync_session` | Tells the hooks when a session has something new to save |
 | `check_health` | What needs tidying, with the guide to tidy it with you |
 | `list_spaces` | The spaces the agent may open |
@@ -143,9 +142,10 @@ a hosted service.
 
 ## Privacy
 
-The plugin sends nothing until you sign in. After that, the hooks send the folder you work in and the
-session's id with each message, never the message itself. In an individual account your agent also saves a
-detailed summary of every conversation with real work in it. Your agent reads and writes only the spaces you
+The plugin sends nothing until you sign in. After that, your agent sends what it looks up or saves. The version
+with hooks, for Codex and earlier Claude Code installs, also sends the folder you work in and the session's id
+with each message, never the message itself, and in an individual account it saves notes on every conversation
+with real work in it. Your agent reads and writes only the spaces you
 chose, and you can revoke it in [Settings](https://app.graph0.com/settings) at any time. Graph0 stores
 your data in the EU and doesn't use it to train AI models. Details are in the
 [privacy policy](https://graph0.com/privacy).
